@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails de l'incident</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 1rem;
+        }
+        nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav a {
+            display: inline;
+            margin: 0 5px;
+        }
+        nav a:not(:last-child):after {
+            content: '|';
+            margin: 0 0 0 16px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        h1 {
+            margin-top: 8px;
+            margin-bottom: 16px;
+            font-weight: normal;
+        }
+
+        p {
+            margin: 0.4rem 0;
+        }
+
+        strong {
+            font-weight: bold;
+        }
+
+        a {
+            color: black;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 24px;
+            padding-top: 8px;
+            border-top: 1px solid #ccc;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a th:href="@{/}">Accueil</a>
+        <a th:href="@{/Incidents}">Incidents</a>
+    </nav>
+
+    <h1 th:text="'Détails de l\'incident #' + ${incident.incidentId}">
+        Détails de l'incident
+    </h1>
+
+    <p>
+        <strong>Id :</strong>
+        <span th:text="${incident.incidentId}">1</span>
+    </p>
+
+    <p>
+        <strong>Titre :</strong><br>
+        <span th:text="${incident.titre}">Titre</span>
+    </p>
+
+    <p>
+        <strong>Description :</strong><br>
+        <span th:text="${incident.description}">Description</span>
+    </p>
+
+    <p>
+        <strong>Gravité :</strong><br>
+        <span th:text="${incident.graviteLabel}">Mineur</span>
+    </p>
+
+    <p>
+        <strong>Statut :</strong><br>
+        <span th:text="${incident.statutLabel}">Ouvert</span>
+    </p>
+
+    <p>
+        <strong>Date de création (UTC) :</strong><br>
+        <span th:text="${#temporals.format(incident.dateCreation, 'yyyy-MM-dd HH:mm:ss')}">
+            2025-09-18 02:34:29
+        </span>
+    </p>
+
+    <p>
+        <a th:href="@{/Incidents(page=${currentPage})}">Retour à la liste</a>
+    </p>
+
+    <footer>
+        © 2025 — TP Incidents
+    </footer>
+</body>
+</html>
